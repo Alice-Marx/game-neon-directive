@@ -189,5 +189,5 @@ CHROMIUM_PATH=/path/to/chrome npm run verify:flow
 
 - 当前是前端静态项目，没有账号、云存档或真实在线排行榜。
 - 本地语义解析器不是通用 LLM；支持的表达范围见上表。
-- 尚未创建公开仓库、公开试玩链接或演示视频；本地预览不等于已发布。
+- 源码已托管于公开仓库 [Alice-Marx/game-neon-directive](https://github.com/Alice-Marx/game-neon-directive)；尚未创建公开试玩链接或演示视频，本地预览不等于已发布。
 - 依赖 Three.js、React、Vite、Lucide 等开源包；美术与音频均为本项目程序化生成，无额外素材授权要求。
