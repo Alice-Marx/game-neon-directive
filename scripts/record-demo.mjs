@@ -20,8 +20,9 @@ const server = createServer(async (req, res) => {
     const raw = req.url === "/" ? "/index.html" : req.url.split("?")[0];
     const file = resolve(DIST, "." + decodeURIComponent(raw));
     if (file !== DIST && !file.startsWith(DIST + sep)) { res.writeHead(403).end(); return; }
+    const data = await readFile(file);
     res.writeHead(200, { "content-type": MIME[extname(file)] || "application/octet-stream" });
-    res.end(await readFile(file));
+    res.end(data);
   } catch { res.writeHead(404).end(); }
 });
 await new Promise((resolveListen) => server.listen(0, "127.0.0.1", resolveListen));
@@ -51,7 +52,9 @@ const clearWave = async () => {
 };
 
 try {
-  await page.goto(process.env.DEMO_SOURCE_URL || `http://127.0.0.1:${server.address().port}/`, { waitUntil: "networkidle" });
+  const sourceUrl = process.env.DEMO_SOURCE_URL || `http://127.0.0.1:${server.address().port}/`;
+  console.log(`DEMO SOURCE: ${sourceUrl}`);
+  await page.goto(sourceUrl, { waitUntil: "networkidle" });
   await page.waitForFunction(() => window.__GAME_READY__ === true);
   await at(4, async () => {
     await page.getByRole("button", { name: /启动指挥链/ }).click();
@@ -71,7 +74,7 @@ try {
   await at(22, clearWave);
   await at(24, () => page.locator(".upgrade-card").nth(2).click());
   await at(25, () => command("防守核心"));
-  await at(27, () => page.evaluate(() => window.__gameTest.pulse()));
+  await at(27, () => page.keyboard.press("Space"));
   await at(29, clearWave);
   await at(31, async () => {
     await page.locator(".upgrade-card").nth(0).click();

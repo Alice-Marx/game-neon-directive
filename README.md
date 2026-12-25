@@ -4,6 +4,13 @@
 
 本项目的目标不是展示一个静态技术 Demo，而是把「Agent 决策 → 结构化工具调用 → 游戏状态变化 → 失败回退」做成可玩、可观察、可测试的完整闭环。
 
+## 公开试玩与 60 秒演示
+
+- **[立即试玩](https://alice-marx.github.io/game-neon-directive/)**：GitHub Pages 公开部署，无需安装或 API Key。
+- **[观看 60 秒实玩演示](docs/demo/neon-directive-60s.webm)**：1280×720 WebM，60 秒，无声。
+
+视频从公开试玩页录制，依次展示标题、基础战斗、自然语言指令、未知指令回退、三次升级、首领蓄力打断与破防、胜利结算和公开网址。为在 60 秒内展示完整机制，视频使用 `window.__gameTest` 确定性测试接口加速清波与首领伤害，**不是不跳关的自然通关录像**；自然完整实玩由 `npm run verify:playthrough` 独立验证。
+
 ## 立即运行
 
 要求：Node.js 20.19+ 或 22.12+，以及支持 WebGL 2 的现代浏览器。
@@ -153,7 +160,10 @@ npm run build             # TypeScript + Vite 生产构建与输出内容校验
 npm run verify            # WebGL 非空渲染、开始、W/D 方向、暂停、控制台
 npm run verify:flow       # 指令、升级、压力、双路径打断、易伤、首领两阶段、胜负、移动端、404
 npm run verify:playthrough # 不无敌、不跳关的四波与首领自然胜利实玩
+npm run record:demo       # 录制 60 秒演示，输出至 docs/demo/
 ```
+
+录制脚本默认读取本地 `dist/`，因此先执行 `npm run build`。设置 `DEMO_SOURCE_URL=https://alice-marx.github.io/game-neon-directive/` 可直接从公开地址录制；`CHROMIUM_PATH` 可指定浏览器。
 
 浏览器脚本优先使用 `CHROMIUM_PATH`，也会探测常见 Chrome / Chromium 路径。自定义浏览器：
 
@@ -189,5 +199,5 @@ CHROMIUM_PATH=/path/to/chrome npm run verify:flow
 
 - 当前是前端静态项目，没有账号、云存档或真实在线排行榜。
 - 本地语义解析器不是通用 LLM；支持的表达范围见上表。
-- 源码已托管于公开仓库 [Alice-Marx/game-neon-directive](https://github.com/Alice-Marx/game-neon-directive)；尚未创建公开试玩链接或演示视频，本地预览不等于已发布。
+- 源码已托管于公开仓库 [Alice-Marx/game-neon-directive](https://github.com/Alice-Marx/game-neon-directive)，公开试玩部署在 GitHub Pages；实体手机帧率仍未测量。
 - 依赖 Three.js、React、Vite、Lucide 等开源包；美术与音频均为本项目程序化生成，无额外素材授权要求。
