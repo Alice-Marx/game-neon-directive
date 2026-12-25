@@ -11,6 +11,7 @@
     "verify": "node scripts/verify-game.mjs",
     "verify:flow": "node scripts/verify-flow.mjs",
     "verify:playthrough": "node scripts/verify-playthrough.mjs",
+    "record:demo": "node scripts/record-demo.mjs",
     "test": "vitest run"
   },
   "dependencies": {

@@ -22,6 +22,7 @@ coverage
 
 # Build / self-check process artifacts
 verification-shots
+.recordings
 
 # Editor directories and files
 .vscode/*
